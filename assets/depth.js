@@ -1,55 +1,40 @@
 'use strict';
 
-// Sentuhan 3D: lambang berlapis di beranda dan kartu yang miring mengikuti kursor.
+// Kedalaman 3D: lambang berlapis, foto beranda, serta foto tim dan berita.
 (() => {
-  const emblem = document.querySelector('.emblem-body');
-  if (emblem) {
-    // Tumpuk salinan logo agar lambang tampak memiliki ketebalan.
-    const face = emblem.querySelector('img');
+  const face = document.querySelector('.emblem-body img');
+  if (face) {
+    // Tumpuk salinan logo agar lambang memiliki ketebalan.
     for (let layer = 1; layer <= 10; layer += 1) {
       const edge = face.cloneNode();
       edge.className = 'emblem-edge';
-      edge.style.transform = `translateZ(${-2 * layer}px)`;
-      emblem.append(edge);
+      edge.style.transform = `translateZ(${-1.5 * layer}px)`;
+      face.parentElement.append(edge);
     }
-  }
-
-  // Kubus hias di samping judul bagian; diabaikan pembaca layar.
-  for (const section of document.querySelectorAll('#bidang, #tim, #berita, #janji, main.wrap')) {
-    const cube = document.createElement('div');
-    cube.className = 'cube';
-    cube.setAttribute('aria-hidden', 'true');
-    const body = document.createElement('div');
-    for (let side = 0; side < 6; side += 1) body.append(document.createElement('span'));
-    cube.append(body);
-    section.classList.add('has-cube');
-    section.prepend(cube);
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  // Posisi kursor pada elemen, dari -1 sampai 1.
+  function pointerWithin(element, event) {
+    const box = element.getBoundingClientRect();
+    const along = (value, start, size) => Math.min(1, Math.max(-1, (value - start) / size * 2 - 1));
+    return [along(event.clientX, box.left, box.width), along(event.clientY, box.top, box.height)];
+  }
+
   const hero = document.querySelector('.hero');
   if (hero) {
-    // Butiran cahaya emas pada kedalaman berbeda; areanya (CSS) menghindari teks.
-    const sparks = document.createElement('div');
-    sparks.className = 'sparks';
-    sparks.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 16; index += 1) {
-      const spark = document.createElement('i');
-      spark.style.cssText = `left:${(index * 37 + 48) % 100}%;top:${(index * 53 + 20) % 100}%;--z:${(index * 71) % 260 - 120}px;--time:${7 + index % 5 * 1.6}s;--wait:${-index * 1.3}s`;
-      sparks.append(spark);
-    }
-    hero.prepend(sparks);
-
-    // Foto bergulir lebih lambat daripada teks di depannya.
+    // Saat digulir, foto bergerak lebih lambat dan lambang ikut berputar.
     let queued = false;
     addEventListener('scroll', () => {
       if (queued || scrollY > hero.offsetHeight + 100) return;
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
+        const progress = Math.max(0, scrollY);
         hero.classList.add('is-scrolling');
-        hero.style.setProperty('--scroll', `${Math.round(Math.max(0, scrollY) * 0.25)}px`);
+        hero.style.setProperty('--scroll', `${Math.round(progress * 0.2)}px`);
+        hero.style.setProperty('--turn', `${(progress / hero.offsetHeight * 48).toFixed(1)}deg`);
       });
     }, { passive: true });
   }
@@ -57,32 +42,24 @@
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   if (hero) {
-    // Kursor menggeser foto, teks, dan lambang ke arah yang berbeda.
     hero.addEventListener('pointermove', (event) => {
-      const box = hero.getBoundingClientRect();
+      const [x, y] = pointerWithin(hero, event);
       hero.classList.remove('is-scrolling');
-      hero.style.setProperty('--light-x', `${Math.round(Math.max(event.clientX - box.left, box.width * 0.72))}px`);
-      hero.style.setProperty('--light-y', `${Math.round(event.clientY - box.top)}px`);
-      hero.style.setProperty('--look-x', ((event.clientX - box.left) / box.width * 2 - 1).toFixed(3));
-      hero.style.setProperty('--look-y', ((event.clientY - box.top) / box.height * 2 - 1).toFixed(3));
+      hero.style.setProperty('--look-x', x.toFixed(3));
+      hero.style.setProperty('--look-y', y.toFixed(3));
     });
     hero.addEventListener('pointerleave', () => {
-      for (const name of ['--light-x', '--light-y']) hero.style.removeProperty(name);
       hero.style.removeProperty('--look-x');
       hero.style.removeProperty('--look-y');
     });
   }
 
-  const maxTilt = 9; // Derajat.
-  for (const element of document.querySelectorAll('.card, .person, .stats > div')) {
+  const maxTilt = 4; // Derajat.
+  for (const element of document.querySelectorAll('.card, .person')) {
     element.addEventListener('pointermove', (event) => {
-      const box = element.getBoundingClientRect();
-      const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
-      const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
-      element.style.setProperty('--tilt-x', `${((0.5 - y) * maxTilt).toFixed(2)}deg`);
-      element.style.setProperty('--tilt-y', `${((x - 0.5) * maxTilt).toFixed(2)}deg`);
-      element.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
-      element.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
+      const [x, y] = pointerWithin(element, event);
+      element.style.setProperty('--tilt-x', `${(-y * maxTilt).toFixed(2)}deg`);
+      element.style.setProperty('--tilt-y', `${(x * maxTilt).toFixed(2)}deg`);
     });
     element.addEventListener('pointerleave', () => {
       element.style.removeProperty('--tilt-x');
