@@ -87,6 +87,8 @@ h2.news-title { color: inherit; }
     linear-gradient(90deg, #15406afa 0%, #15406ae6 68%, #15406a99 100%),
     linear-gradient(0deg, var(--navy) 0%, transparent 26%),
     var(--navy) url('img/hero.jpg') 72% center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
   min-height: 78vh;
   display: flex;
   align-items: center;
@@ -94,6 +96,14 @@ h2.news-title { color: inherit; }
 .hero .wrap { width: 100%; padding: 110px 22px; }
 .hero h1 { max-width: 22ch; }
 .hero em { color: var(--accent); }
+.emblem { display: none; }
+@media (min-width: 1000px) {
+  .emblem { display: block; position: absolute; top: 50%; right: max(40px, calc(50% - 500px)); width: 260px; height: 260px; margin-top: -130px; perspective: 900px; pointer-events: none; }
+}
+.emblem-body { position: relative; transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-26deg); }
+.emblem img { position: absolute; inset: 0; width: 260px; height: 260px; }
+.emblem-edge { filter: brightness(0) invert(72%) sepia(42%) saturate(560%) hue-rotate(2deg) brightness(.8); }
+.emblem::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -46px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, #071d36b3, transparent); }
 .eyebrow { display: flex; align-items: center; gap: .65em; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-size: .8rem; }
 .eyebrow::before { content: ''; flex: 0 0 1.5em; height: 1px; background: var(--accent); transform-origin: left; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
@@ -197,6 +207,11 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   to { transform: scaleX(1); }
 }
 
+@keyframes emblem-sway {
+  from { transform: translateY(8px) rotateX(8deg) rotateY(-34deg); }
+  to { transform: translateY(-8px) rotateX(-4deg) rotateY(34deg); }
+}
+
 @keyframes step-number {
   from { opacity: 0; transform: translateY(18px) scale(.5); color: var(--gold); }
   60% { opacity: 1; color: var(--gold); }
@@ -225,6 +240,18 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .reveal-pending:not(:focus-within) { opacity: 0; translate: 0 16px; transition: none; }
   .reveal-item:focus-within { transition: none; }
 
+  .emblem-body { animation: emblem-sway 5.5s ease-in-out infinite alternate; }
+
+  /* Kartu dan foto berdiri dari posisi rebah saat digulir. */
+  .card.reveal-item, .person.reveal-item, .steps .reveal-item {
+    transform-origin: center bottom;
+    transition: opacity 540ms ease-out var(--reveal-delay),
+      translate 620ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay),
+      transform 760ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay),
+      border-color 250ms, box-shadow 250ms;
+  }
+  .card.reveal-pending:not(:focus-within), .person.reveal-pending, .steps .reveal-pending { transform: perspective(900px) rotateX(-32deg); transition: none; }
+
   /* Cara Kami Bekerja: garis tergambar, angka muncul, lalu teks, berurutan. */
   .steps .reveal-item { --reveal-delay: calc(var(--step, 0) * 320ms); }
   .steps li:nth-child(2) { --step: 1; }
@@ -245,6 +272,13 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   @media (hover: hover) {
     .btn:not(:disabled):hover, .wa:hover { translate: 0 -2px; box-shadow: 0 6px 22px var(--shadow); }
     .nav nav a:not(.btn, [aria-current]):hover { background-size: 100% 1px; }
+    .card, .person { --tilt: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); position: relative; }
+    .card:not(.reveal-pending):hover, .person:not(.reveal-pending):hover { transform-origin: center; transform: var(--tilt) translateZ(14px); transition: transform 120ms ease-out, border-color 250ms, box-shadow 250ms; }
+    .card:hover { box-shadow: 0 20px 38px #102e4a33; }
+    .person:hover img { box-shadow: 0 20px 38px #102e4a4d; }
+    .card::after, .person::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 250ms; background: radial-gradient(circle 260px at var(--glare-x, 50%) var(--glare-y, 50%), #ffffff38, transparent); }
+    .card:hover::after { opacity: 1; background: radial-gradient(circle 260px at var(--glare-x, 50%) var(--glare-y, 50%), #ebc77e38, transparent); }
+    .person:hover::after { opacity: 1; }
     .person:hover img { border-color: var(--accent); filter: brightness(1.08); }
   }
 }
