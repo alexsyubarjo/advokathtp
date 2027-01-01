@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/booking.js" defer></script>
   <script src="assets/nav.js" defer></script>
+  <script src="assets/steps.js" defer></script>
   <script src="assets/motion.js" defer></script>
   <script src="assets/depth.js" defer></script>
 </head>
@@ -76,12 +77,18 @@
     </section>
 
     <section class="wrap">
-      <h2>Cara Kami Bekerja</h2>
+      <div class="steps-head">
+        <h2>Cara Kami Bekerja</h2>
+        <div class="step-controls" role="group" aria-label="Navigasi langkah" hidden>
+          <button type="button" aria-label="Langkah sebelumnya">←</button>
+          <button type="button" aria-label="Langkah berikutnya">→</button>
+        </div>
+      </div>
       <ol class="steps" role="list">
-        <li><b>Konsultasi awal</b>Ceritakan persoalan Anda secara rahasia.</li>
-        <li><b>Analisis &amp; strategi</b>Kami petakan risiko dan opsi penyelesaian.</li>
-        <li><b>Kesepakatan tertulis</b>Ruang lingkup dan biaya dijelaskan di awal.</li>
-        <li><b>Pendampingan</b>Anda mendapat pembaruan perkara secara berkala.</li>
+        <li><button type="button" disabled><span class="step-number">01</span><span class="step-card"><b>Konsultasi awal</b><span>Ceritakan persoalan Anda secara rahasia.</span></span></button></li>
+        <li><button type="button" disabled><span class="step-number">02</span><span class="step-card"><b>Analisis &amp; strategi</b><span>Kami petakan risiko dan opsi penyelesaian.</span></span></button></li>
+        <li><button type="button" disabled><span class="step-number">03</span><span class="step-card"><b>Kesepakatan tertulis</b><span>Ruang lingkup dan biaya dijelaskan di awal.</span></span></button></li>
+        <li><button type="button" disabled><span class="step-number">04</span><span class="step-card"><b>Pendampingan</b><span>Anda mendapat pembaruan perkara secara berkala.</span></span></button></li>
       </ol>
     </section>
 

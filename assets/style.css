@@ -56,6 +56,7 @@ h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
 h2 { font-size: 2.2rem; }
 h3, h2.news-title { font-size: 1.35rem; }
 h2.news-title { color: inherit; }
+main { overflow-x: clip; } /* Kartu 3D yang miring tidak boleh melebarkan halaman. */
 .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 22px; }
 
 .nav {
@@ -127,11 +128,27 @@ h2.news-title { color: inherit; }
 .person h3 { margin: 14px 0 2px; font-size: 1.2rem; }
 .person p { margin: 0; color: var(--muted); font-size: .9rem; }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; padding: 0; list-style: none; counter-reset: step; }
-.steps li { position: relative; counter-increment: step; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
-.steps li::after { content: ''; position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); transform-origin: left; }
-.steps li::before { transform-origin: left bottom; content: counter(step, decimal-leading-zero); display: block; font: 600 2rem var(--serif); color: var(--accent); }
-.steps b { display: block; color: var(--text); }
+.steps-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+.steps-head h2 { margin: 0; }
+.step-controls { display: flex; gap: 8px; }
+.step-controls[hidden] { display: none; }
+.step-controls button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: none; color: var(--accent); font: 500 1.1rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.step-controls button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.steps { --node: 60px; --gap: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; }
+/* Garis penghubung ke langkah berikutnya: jalur tipis dan isian emas. */
+.steps li:not(:last-child)::before, .steps li:not(:last-child)::after { content: ''; position: absolute; top: calc(var(--node) / 2 - 1.5px); left: 50%; width: calc(100% + var(--gap)); height: 3px; background: var(--border); }
+.steps li:not(:last-child)::after { background: linear-gradient(90deg, var(--accent), var(--gold)); transform-origin: left top; }
+.steps button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.steps button:disabled { cursor: default; }
+.step-number { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--node); height: var(--node); border: 2px solid var(--accent); border-radius: 50%; background: var(--accent); color: var(--gold); font: 600 1.5rem/1 var(--serif); font-variant-numeric: lining-nums; }
+.step-card { flex: 1; width: 100%; padding: 20px 18px; border: 1px solid var(--border); background: var(--panel); box-shadow: 0 3px 12px var(--shadow); }
+.step-card b { display: block; margin-bottom: 4px; font: 600 1.3rem/1.2 var(--serif); }
+.step-card span { color: var(--muted); }
+.is-live li:not(.done, .active) .step-number { border-color: var(--border); background: var(--panel); color: var(--muted); }
+.is-live li:not(.done)::after { transform: scaleX(0); }
+.is-live .active .step-number { border-color: var(--gold); background: var(--gold); color: var(--text); box-shadow: 0 0 0 6px #ebc77e4d; }
+.is-live .active .step-card { border-color: var(--gold); box-shadow: 0 16px 32px #102e4a2e; }
 .book { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .book p { color: var(--muted); }
 form input, form select, form textarea { width: 100%; background: var(--panel); border: 1px solid var(--field-border); color: var(--text); padding: 13px; margin-bottom: 12px; font: inherit; }
@@ -178,6 +195,13 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .eyebrow { letter-spacing: .12em; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding-block: 20px; }
+  .steps { --node: 48px; --gap: 16px; grid-template-columns: 1fr; }
+  .steps li:not(:last-child)::before, .steps li:not(:last-child)::after { top: 0; left: calc(var(--node) / 2 - 1.5px); width: 3px; height: calc(100% + var(--gap)); }
+  .steps li:not(:last-child)::after { background: linear-gradient(var(--accent), var(--gold)); }
+  .is-live li:not(.done)::after { transform: scaleY(0); }
+  .steps button { flex-direction: row; align-items: flex-start; gap: 16px; text-align: left; }
+  .step-number { font-size: 1.25rem; }
+  .step-card { padding: 16px 18px; }
   .team { gap: 24px 14px; }
   .person { flex-basis: calc((100% - 14px) / 2); }
   .person h3 { font-size: 1.1rem; }
@@ -212,10 +236,14 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   to { transform: translateY(-8px) rotateX(-4deg) rotateY(34deg); }
 }
 
-@keyframes step-number {
-  from { opacity: 0; transform: translateY(18px) scale(.5); color: var(--gold); }
-  60% { opacity: 1; color: var(--gold); }
-  to { opacity: 1; transform: none; }
+@keyframes step-flip {
+  from { transform: perspective(400px) rotateY(-180deg) scale(.7); }
+  to { transform: perspective(400px) rotateY(0) scale(1); }
+}
+
+@keyframes step-pulse {
+  from { opacity: .9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -243,23 +271,24 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .emblem-body { animation: emblem-sway 5.5s ease-in-out infinite alternate; }
 
   /* Kartu dan foto berdiri dari posisi rebah saat digulir. */
-  .card.reveal-item, .person.reveal-item, .steps .reveal-item {
+  .card.reveal-item, .person.reveal-item {
     transform-origin: center bottom;
     transition: opacity 540ms ease-out var(--reveal-delay),
       translate 620ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay),
       transform 760ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay),
       border-color 250ms, box-shadow 250ms;
   }
-  .card.reveal-pending:not(:focus-within), .person.reveal-pending, .steps .reveal-pending { transform: perspective(900px) rotateX(-32deg); transition: none; }
+  .card.reveal-pending:not(:focus-within), .person.reveal-pending { transform: perspective(900px) rotateX(-32deg); transition: none; }
 
-  /* Cara Kami Bekerja: garis tergambar, angka muncul, lalu teks, berurutan. */
-  .steps .reveal-item { --reveal-delay: calc(var(--step, 0) * 320ms); }
-  .steps li:nth-child(2) { --step: 1; }
-  .steps li:nth-child(3) { --step: 2; }
-  .steps li:nth-child(4) { --step: 3; }
-  .steps .reveal-item::after { transition: transform 800ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay); }
-  .steps .reveal-pending::after { transform: scaleX(0); transition: none; }
-  .steps .reveal-item:not(.reveal-pending)::before { animation: step-number 900ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--reveal-delay) + 120ms) backwards; }
+  /* Cara Kami Bekerja: garis mengalir, angka berputar, kartu aktif terangkat. */
+  .steps li::after { transition: transform 700ms cubic-bezier(.65, 0, .35, 1); }
+  .step-number { transition: background-color 350ms, border-color 350ms, color 350ms, box-shadow 350ms; }
+  .step-card { transform-origin: center top; transition: transform 600ms cubic-bezier(.22, 1, .36, 1), border-color 350ms, box-shadow 350ms, opacity 350ms; }
+  .is-live li:not(.done, .active) .step-card { opacity: .75; transform: perspective(900px) rotateX(-14deg); }
+  .is-live .active .step-card { transform: perspective(900px) translateY(-4px) translateZ(26px); }
+  .is-live .active .step-number { animation: step-flip 700ms cubic-bezier(.34, 1.4, .64, 1); }
+  .is-live .active .step-number::after { content: ''; position: absolute; inset: -2px; border: 2px solid var(--gold); border-radius: 50%; animation: step-pulse 1.5s ease-out 500ms 3 both; }
+  .step-controls button { transition: background-color 220ms, color 220ms; }
 
   .btn:not(:disabled), .wa { transition: translate 220ms ease-out, box-shadow 220ms ease-out, background-color 220ms ease-out; }
   .nav nav a:not(.btn, [aria-current]) {
@@ -287,6 +316,8 @@ footer ul { margin: 0; padding: 0; list-style: none; }
 @media (hover: hover) {
   .nav nav a:not(.btn):hover { color: var(--accent); }
   .btn:not(:disabled):hover { background-color: var(--button-hover); }
+  .step-controls button:not([aria-disabled="true"]):hover { background: var(--accent); color: #fafdff; }
+  .steps button:enabled:hover .step-card { border-color: var(--accent); }
   .btn.ghost:hover { background-color: var(--accent); color: var(--button-text); }
   .wa:hover { background-color: #145439; }
 }
@@ -295,8 +326,4 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   .card { transition: none; }
   .card:hover { transform: none; }
-}
-
-@media (max-width: 520px) {
-  .steps li:nth-child(n) { --step: 0; }
 }
