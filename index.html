@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/img/hero.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/booking.js" defer></script>
+  <script src="assets/nav.js" defer></script>
   <script src="assets/motion.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,8 @@
       <img src="assets/img/logo.png" alt="" width="40" height="40">
       <span>Hamzah Fauzi <em>&amp; Partners</em></span>
     </a>
-    <nav aria-label="Navigasi utama">
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu" hidden><span></span></button>
+    <nav id="menu" aria-label="Navigasi utama">
       <a href="#bidang">Bidang</a>
       <a href="#tim">Tim</a>
       <a href="berita.html">Berita</a>
@@ -33,7 +35,7 @@
         <p class="eyebrow">Advokat &amp; Law Firm · Klaten</p>
         <h1>Perlindungan hukum yang <em>tegas,</em> tenang dan terukur.</h1>
         <p class="lead">Tim advokat berpengalaman lintas bidang: pertanahan, bisnis, perburuhan, pidana, perdata dan keluarga.</p>
-        <p><a class="btn" href="#janji">Jadwalkan Konsultasi</a> <a class="btn ghost" href="https://wa.me/6282226554626">Chat WhatsApp</a></p>
+        <p class="actions"><a class="btn" href="#janji">Jadwalkan Konsultasi</a> <a class="btn ghost" href="https://wa.me/6282226554626">Chat WhatsApp</a></p>
       </div>
     </section>
 
@@ -60,7 +62,7 @@
 
     <section id="tim" class="wrap">
       <h2>Tim Advokat</h2>
-      <div class="grid4">
+      <div class="team">
         <article class="person"><img src="assets/img/hamzah.jpg" alt="" loading="lazy" width="320" height="380"><h3>Hamzah Fauzi, S.H., M.H.</h3><p>Pendiri &amp; Managing Partner</p></article>
         <article class="person"><img src="assets/img/alqaf.jpg" alt="" loading="lazy" width="320" height="380"><h3>Alqaf Hudaya, S.H</h3><p>Pembina · berpraktik sejak 1988</p></article>
         <article class="person"><img src="assets/img/nurul.jpg" alt="" loading="lazy" width="320" height="380"><h3>Nurul Rahmawati, S.Psi, S.H, M.Pd</h3><p>Anak, perempuan &amp; keluarga</p></article>
@@ -134,10 +136,26 @@
   </main>
 
   <footer id="kontak">
-    <div class="wrap grid3">
+    <div class="wrap footer-grid">
       <div><h4>Hamzah Fauzi &amp; Partners</h4><p>Advokat &amp; Konsultan Hukum<br>Melayani Klaten, Solo Raya dan sekitarnya.</p></div>
       <div><h4>Kontak</h4><p>Jl. Raya Bedrek, Kemiri, RT.03/RW.5, Tlogorandu, Kec. Juwiring, Kab. Klaten, Jawa Tengah 57472<br><a href="tel:+6282226554626">+62 822-2655-4626</a><br><a href="mailto:info@advokathfp.com">info@advokathfp.com</a></p></div>
-      <div><h4>Ikuti Kami</h4><p><a href="https://www.instagram.com/advokathfp" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@AdvokatHFPofficial" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@advokathfpofficial" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/advokathfp" target="_blank" rel="noopener">Facebook</a> · <a href="https://share.google/yvDaQC3yqXS9YzkvA" target="_blank" rel="noopener">Google Maps</a><br><a href="berita.html">Berita Hukum</a></p></div>
+      <div><h4>Navigasi</h4>
+        <ul>
+          <li><a href="#bidang">Bidang Keahlian</a></li>
+          <li><a href="#tim">Tim Advokat</a></li>
+          <li><a href="berita.html">Berita Hukum</a></li>
+          <li><a href="#janji">Buat Janji</a></li>
+        </ul>
+      </div>
+      <div><h4>Ikuti Kami</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/advokathfp" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@AdvokatHFPofficial" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@advokathfpofficial" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.facebook.com/advokathfp" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://share.google/yvDaQC3yqXS9YzkvA" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
     </div>
     <p class="copy">© 2026 Advokat Hamzah Fauzi &amp; Partners. Informasi di situs ini bersifat umum dan bukan pengganti nasihat hukum.</p>
   </footer>
