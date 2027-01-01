@@ -14,6 +14,18 @@
     }
   }
 
+  // Kubus hias di samping judul bagian; diabaikan pembaca layar.
+  for (const section of document.querySelectorAll('#bidang, #tim, #berita, #janji, main.wrap')) {
+    const cube = document.createElement('div');
+    cube.className = 'cube';
+    cube.setAttribute('aria-hidden', 'true');
+    const body = document.createElement('div');
+    for (let side = 0; side < 6; side += 1) body.append(document.createElement('span'));
+    cube.append(body);
+    section.classList.add('has-cube');
+    section.prepend(cube);
+  }
+
   const canTilt = matchMedia('(hover: hover) and (pointer: fine)').matches
     && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!canTilt) return;
