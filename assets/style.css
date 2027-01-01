@@ -32,7 +32,7 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
 }
 
-.nav, .hero, .stats, .band, footer {
+.nav, .hero, .band, footer {
   --text: #fafdff;
   --muted: #e0edfb;
   --border: #3a638d;
@@ -126,15 +126,15 @@ main { overflow-x: clip; } /* Kartu 3D yang miring tidak boleh melebarkan halama
 /* Navigasi cepat: satu panel di tepi bawah beranda, tiap angka menuju bagian terkait. */
 .stats { position: relative; z-index: 2; }
 .stats.wrap { margin-top: -56px; padding-block: 0 20px; }
-.stats ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; background: #0f3459; box-shadow: 0 18px 40px #102e4a40; }
-.stats li + li { border-left: 1px solid #ffffff24; }
-.stats a { position: relative; display: flex; flex-direction: column; height: 100%; padding: 28px 24px 22px; color: var(--text); }
+.stats ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; background: var(--gold); box-shadow: 0 18px 40px #102e4a40; }
+.stats li + li { border-left: 1px solid #102e4a33; }
+.stats a { position: relative; display: flex; flex-direction: column; height: 100%; padding: 28px 24px 22px; color: #102e4a; }
 .stats a::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 .stats a:focus-visible { outline-offset: -4px; }
 .stats b { margin-bottom: 8px; font: 600 2.6rem/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
-.stats b i { margin-left: .1em; color: var(--gold); font-size: .6em; font-style: normal; line-height: 0; vertical-align: .18em; }
-.stats a > span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
-.stats a > .go { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 20px; color: var(--gold); font-weight: 500; }
+.stats b i { margin-left: .1em; font-size: .6em; font-style: normal; line-height: 0; vertical-align: .18em; }
+.stats a > span { font-size: .9rem; line-height: 1.45; }
+.stats a > .go { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 20px; font-weight: 500; }
 .person:target img { outline: 3px solid var(--gold); outline-offset: 4px; }
 footer a, form noscript a { text-decoration: underline; text-underline-offset: .18em; }
 .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
@@ -252,7 +252,7 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .stats.wrap { margin-top: -26px; }
   .stats ul { grid-template-columns: 1fr 1fr; }
   .stats li:nth-child(3) { border-left: 0; }
-  .stats li:nth-child(n+3) { border-top: 1px solid #ffffff24; }
+  .stats li:nth-child(n+3) { border-top: 1px solid #102e4a33; }
   .stats a { padding: 20px 16px 16px; }
   .stats b { font-size: 2.1rem; }
   .steps { --node: 48px; --gap: 16px; grid-template-columns: 1fr; }
@@ -388,7 +388,7 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   /* Panel angka terbuka sebagai satu bidang. */
   .stats ul { transform-origin: center top; animation: stat-flip 900ms cubic-bezier(.22, 1, .36, 1) 350ms backwards; }
   .stats .reveal-pending { animation: none; }
-  .stats a { transition: background-color 250ms; }
+  .stats a { transition: background-color 250ms, color 250ms; }
   .stats a::before { transition: transform 450ms cubic-bezier(.22, 1, .36, 1); }
   .stats .go span { transition: translate 250ms ease-out; }
 
@@ -438,7 +438,8 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .btn:not(:disabled):hover { background-color: var(--button-hover); }
   .hero .actions .btn:hover { translate: 0 2px; box-shadow: 0 3px 0 #a8823c, 0 8px 16px #071d3680; }
   .hero .actions .btn.ghost:hover { background: var(--accent); }
-  .stats a:hover { background: #17497a; }
+  .stats a:hover { background: #0f3459; color: #fafdff; }
+  .stats a:hover .go, .stats a:hover i { color: var(--gold); }
   .stats a:hover .go span { translate: 4px 0; }
   .step-controls button:not([aria-disabled="true"]):hover { background: var(--accent); color: #fafdff; }
   .steps button:enabled:hover .step-card { border-color: var(--accent); }
