@@ -1,7 +1,7 @@
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = document.querySelectorAll('main .card, main .person, main .practice');
+  const targets = document.querySelectorAll('main > section.wrap > h2, main .card, main .person, main .stats > div, main .book > form');
   // Leave anything already on screen visible, including direct links to sections.
   const belowFold = Array.from(targets).filter(element => element.getBoundingClientRect().top >= window.innerHeight);
   if (!belowFold.length) return;

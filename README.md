@@ -12,7 +12,7 @@ Buka `index.html` langsung di browser. Tidak perlu instalasi atau build. Font da
 - `assets/nav.js` — membuka dan menutup menu navigasi di layar sempit.
 - `assets/motion.js` — menampilkan kartu dan judul secara bertahap saat digulir; menghormati pengaturan pengurangan gerakan perangkat.
 - `assets/steps.js` — navigasi langkah "Cara Kami Bekerja".
-- `assets/depth.js` — kedalaman 3D pada lambang, foto beranda, foto tim, dan berita.
+- `assets/depth.js` — efek 3D: lambang di beranda dan kartu yang miring mengikuti kursor.
 - `assets/booking.js` — validasi formulir dan pembuatan draf di WhatsApp. Formulir tidak menyimpan data di server dan tidak mengirim pesan secara otomatis.
 
 ## Sebelum dipublikasikan
