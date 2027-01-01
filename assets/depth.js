@@ -74,7 +74,7 @@
   }
 
   const maxTilt = 9; // Derajat.
-  for (const element of document.querySelectorAll('.card, .person')) {
+  for (const element of document.querySelectorAll('.card, .person, .stats > div')) {
     element.addEventListener('pointermove', (event) => {
       const box = element.getBoundingClientRect();
       const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
