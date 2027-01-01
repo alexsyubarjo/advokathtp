@@ -6,16 +6,19 @@
   const belowFold = Array.from(targets).filter(element => element.getBoundingClientRect().top >= window.innerHeight);
   if (!belowFold.length) return;
 
-  const observer = new IntersectionObserver(entries => {
+  const reveal = (entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.remove('reveal-pending');
       observer.unobserve(entry.target);
     }
-  }, { rootMargin: '0px 0px 28px 0px' });
+  };
+  const observer = new IntersectionObserver(reveal, { rootMargin: '0px 0px 28px 0px' });
+  // Langkah kerja menunggu sampai benar-benar terlihat agar urutannya sempat dinikmati.
+  const stepObserver = new IntersectionObserver(reveal, { rootMargin: '0px 0px -12% 0px' });
 
   for (const element of belowFold) {
     element.classList.add('reveal-item', 'reveal-pending');
-    observer.observe(element);
+    (element.matches('.steps > li') ? stepObserver : observer).observe(element);
   }
 })();
