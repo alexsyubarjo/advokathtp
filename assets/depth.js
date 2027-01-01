@@ -30,6 +30,17 @@
 
   const hero = document.querySelector('.hero');
   if (hero) {
+    // Butiran cahaya emas pada kedalaman berbeda; areanya (CSS) menghindari teks.
+    const sparks = document.createElement('div');
+    sparks.className = 'sparks';
+    sparks.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 16; index += 1) {
+      const spark = document.createElement('i');
+      spark.style.cssText = `left:${(index * 37 + 48) % 100}%;top:${(index * 53 + 20) % 100}%;--z:${(index * 71) % 260 - 120}px;--time:${7 + index % 5 * 1.6}s;--wait:${-index * 1.3}s`;
+      sparks.append(spark);
+    }
+    hero.prepend(sparks);
+
     // Foto bergulir lebih lambat daripada teks di depannya.
     let queued = false;
     addEventListener('scroll', () => {
@@ -50,10 +61,13 @@
     hero.addEventListener('pointermove', (event) => {
       const box = hero.getBoundingClientRect();
       hero.classList.remove('is-scrolling');
+      hero.style.setProperty('--light-x', `${Math.round(Math.max(event.clientX - box.left, box.width * 0.72))}px`);
+      hero.style.setProperty('--light-y', `${Math.round(event.clientY - box.top)}px`);
       hero.style.setProperty('--look-x', ((event.clientX - box.left) / box.width * 2 - 1).toFixed(3));
       hero.style.setProperty('--look-y', ((event.clientY - box.top) / box.height * 2 - 1).toFixed(3));
     });
     hero.addEventListener('pointerleave', () => {
+      for (const name of ['--light-x', '--light-y']) hero.style.removeProperty(name);
       hero.style.removeProperty('--look-x');
       hero.style.removeProperty('--look-y');
     });
