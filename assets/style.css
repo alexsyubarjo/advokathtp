@@ -84,25 +84,28 @@ main { overflow-x: clip; } /* Kartu 3D yang miring tidak boleh melebarkan halama
 .btn:disabled { opacity: .65; cursor: not-allowed; }
 
 .hero {
-  background:
-    linear-gradient(90deg, #15406afa 0%, #15406ae6 68%, #15406a99 100%),
-    linear-gradient(0deg, var(--navy) 0%, transparent 26%),
-    var(--navy) url('img/hero.jpg') 72% center / cover no-repeat;
   position: relative;
   overflow: hidden;
   min-height: 78vh;
   display: flex;
   align-items: center;
+  background: var(--navy);
 }
+/* Foto dan lapisan warna dipisah supaya foto bisa bergerak di kedalaman sendiri. */
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0; }
+.hero::before { inset: -5%; background: url('img/hero.jpg') 72% center / cover no-repeat; transform: perspective(1200px) translate3d(calc(var(--look-x, 0) * -22px), calc(var(--look-y, 0) * -14px + var(--scroll, 0px)), 0) rotateX(calc(var(--look-y, 0) * 1.5deg)) rotateY(calc(var(--look-x, 0) * -2deg)); }
+.hero::after { background: linear-gradient(90deg, #15406afa 0%, #15406ae0 60%, #15406a8c 100%), linear-gradient(0deg, var(--navy) 0%, transparent 26%); }
+.hero > * { z-index: 1; }
 .hero .wrap { width: 100%; padding: 110px 22px; }
-.hero h1 { max-width: 22ch; }
+.hero .wrap { position: relative; transform: perspective(1200px) rotateX(calc(var(--look-y, 0) * -2deg)) rotateY(calc(var(--look-x, 0) * 3deg)); }
+.hero h1 { max-width: 22ch; text-shadow: 1px 1px 0 #0b2c4c, 2px 2px 0 #0b2c4c, 3px 3px 0 #0b2c4c, 4px 4px 0 #0b2c4c, 8px 12px 18px #071d3699; }
+.hero .actions .btn { box-shadow: 0 5px 0 #a8823c, 0 12px 20px #071d3680; }
+.hero .actions .btn.ghost { background: #15406a; box-shadow: 0 5px 0 #7d6a42, 0 12px 20px #071d3680; }
 .hero em { color: var(--accent); }
-.emblem { display: none; }
-@media (min-width: 1000px) {
-  .emblem { display: block; position: absolute; top: 50%; right: max(40px, calc(50% - 500px)); width: 260px; height: 260px; margin-top: -130px; perspective: 900px; pointer-events: none; }
-}
-.emblem-body { position: relative; transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-26deg); }
-.emblem img { position: absolute; inset: 0; width: 260px; height: 260px; }
+.emblem { --emblem: clamp(150px, 26vw - 30px, 260px); position: absolute; top: 50%; right: max(36px, calc(50% - 500px)); width: var(--emblem); height: var(--emblem); margin-top: calc(var(--emblem) / -2); perspective: 900px; pointer-events: none; transform: translate(calc(var(--look-x, 0) * 20px), calc(var(--look-y, 0) * 14px)); }
+.emblem-body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-26deg); }
+.emblem-body::before { content: ''; position: absolute; inset: -6%; border: 2px dashed #ebc77e99; border-radius: 50%; transform: translateZ(-70px); }
+.emblem img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .emblem-edge { filter: brightness(0) invert(72%) sepia(42%) saturate(560%) hue-rotate(2deg) brightness(.8); }
 .emblem::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -46px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, #071d36b3, transparent); }
 .eyebrow { display: flex; align-items: center; gap: .65em; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-size: .8rem; }
@@ -181,6 +184,7 @@ footer ul { margin: 0; padding: 0; list-style: none; }
 .wa:focus-visible { outline-color: #fffaf0; outline-offset: -5px; }
 
 @media (max-width: 1000px) {
+  .hero .lead { max-width: 520px; }
   .person { flex-basis: calc((100% - 36px) / 3); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -207,7 +211,10 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .has-toggle nav a:not(.btn) { padding: 12px 0; font-size: 1rem; border-bottom: 1px solid var(--border); }
   .has-toggle nav .btn { margin-top: 16px; padding: 13px; text-align: center; }
 
-  .hero { min-height: 0; background: linear-gradient(0deg, #15406af5, #15406acc), var(--navy) url('img/hero.jpg') 70% center / cover no-repeat; }
+  .hero { min-height: 0; }
+  .hero::after { background: linear-gradient(0deg, #15406af5, #15406ab8); }
+  .emblem { --emblem: 96px; top: auto; bottom: 68px; right: 26px; margin: 0; }
+  .emblem::after { bottom: -24px; height: 14px; }
   .hero .wrap { padding-block: 64px; }
   .eyebrow { letter-spacing: .12em; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -228,6 +235,14 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .copy { padding-bottom: 70px; }
 }
 
+@media (min-width: 431px) and (max-width: 560px), (max-width: 359px) {
+  .emblem { display: none; }
+}
+
+@media (max-width: 389px) {
+  .emblem { --emblem: 76px; right: 24px; }
+}
+
 @media (max-width: 480px) {
   .footer-grid { gap: 28px 20px; }
   .footer-grid > :nth-child(-n+2) { grid-column: 1 / -1; }
@@ -246,6 +261,16 @@ footer ul { margin: 0; padding: 0; list-style: none; }
 @keyframes draw-accent {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+@keyframes hero-stand {
+  from { opacity: 0; transform: perspective(900px) rotateX(-70deg) translateZ(-80px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes halo-spin {
+  from { transform: translateZ(-70px) rotate(0deg); }
+  to { transform: translateZ(-70px) rotate(360deg); }
 }
 
 @keyframes emblem-sway {
@@ -300,6 +325,11 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .reveal-pending:not(:focus-within) { opacity: 0; translate: 0 16px; transition: none; }
   .reveal-item:focus-within { transition: none; }
 
+  .hero .wrap > h1, .hero .wrap > .lead { transform-origin: center bottom; animation-name: hero-stand; animation-duration: 950ms; }
+  .hero::before, .hero .wrap, .emblem { transition: transform 260ms ease-out; }
+  .hero.is-scrolling::before { transition: none; }
+  .hero .actions .btn { transition: translate 160ms ease-out, box-shadow 160ms ease-out, background-color 220ms ease-out; }
+  .emblem-body::before { animation: halo-spin 40s linear infinite; }
   .emblem-body { animation: emblem-sway 5.5s ease-in-out infinite alternate; }
 
   /* Kartu dan foto berdiri dari posisi rebah saat digulir. */
@@ -363,6 +393,8 @@ footer ul { margin: 0; padding: 0; list-style: none; }
 @media (hover: hover) {
   .nav nav a:not(.btn):hover { color: var(--accent); }
   .btn:not(:disabled):hover { background-color: var(--button-hover); }
+  .hero .actions .btn:hover { translate: 0 2px; box-shadow: 0 3px 0 #a8823c, 0 8px 16px #071d3680; }
+  .hero .actions .btn.ghost:hover { background: var(--accent); }
   .step-controls button:not([aria-disabled="true"]):hover { background: var(--accent); color: #fafdff; }
   .steps button:enabled:hover .step-card { border-color: var(--accent); }
   .btn.ghost:hover { background-color: var(--accent); color: var(--button-text); }
@@ -374,3 +406,6 @@ footer ul { margin: 0; padding: 0; list-style: none; }
   .card { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* Tombol beranda terasa ditekan. */
+.hero .actions .btn:active { translate: 0 5px; box-shadow: 0 0 0 #a8823c, 0 4px 10px #071d3680; }

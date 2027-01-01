@@ -26,9 +26,38 @@
     section.prepend(cube);
   }
 
-  const canTilt = matchMedia('(hover: hover) and (pointer: fine)').matches
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canTilt) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    // Foto bergulir lebih lambat daripada teks di depannya.
+    let queued = false;
+    addEventListener('scroll', () => {
+      if (queued || scrollY > hero.offsetHeight + 100) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        hero.classList.add('is-scrolling');
+        hero.style.setProperty('--scroll', `${Math.round(Math.max(0, scrollY) * 0.25)}px`);
+      });
+    }, { passive: true });
+  }
+
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  if (hero) {
+    // Kursor menggeser foto, teks, dan lambang ke arah yang berbeda.
+    hero.addEventListener('pointermove', (event) => {
+      const box = hero.getBoundingClientRect();
+      hero.classList.remove('is-scrolling');
+      hero.style.setProperty('--look-x', ((event.clientX - box.left) / box.width * 2 - 1).toFixed(3));
+      hero.style.setProperty('--look-y', ((event.clientY - box.top) / box.height * 2 - 1).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => {
+      hero.style.removeProperty('--look-x');
+      hero.style.removeProperty('--look-y');
+    });
+  }
 
   const maxTilt = 9; // Derajat.
   for (const element of document.querySelectorAll('.card, .person')) {
